@@ -4,7 +4,7 @@ export const useScrollReveal = () => {
   useEffect(() => {
     const observerOptions = {
       root: null,
-      rootMargin: '0px 0px -15% 0px', // Triggers slightly before element enters view
+      rootMargin: '-10% 0px -10% 0px',
       threshold: 0.05,
     };
 
@@ -12,13 +12,15 @@ export const useScrollReveal = () => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
+        } else {
+          entry.target.classList.remove('active');
         }
       });
     };
 
     const observer = new IntersectionObserver(revealCallback, observerOptions);
     const elements = document.querySelectorAll('.reveal-element');
-    
+
     elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();

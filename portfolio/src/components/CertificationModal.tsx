@@ -17,6 +17,8 @@ interface CertificationModalProps {
 
 export const CertificationModal: React.FC<CertificationModalProps> = ({ cert, onClose }) => {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const serifItalic = 'italic font-normal [font-family:"Instrument_Serif",Georgia,serif]';
+
 
   // Close on Escape, lock page scroll while open, focus the close button
   useEffect(() => {
@@ -43,7 +45,7 @@ export const CertificationModal: React.FC<CertificationModalProps> = ({ cert, on
         role="dialog"
         aria-modal="true"
         aria-labelledby="cert-modal-title"
-        className="bg-[#22152B] border border-white/10 w-full max-w-5xl rounded-3xl overflow-hidden shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] grid grid-cols-1 md:grid-cols-[1.6fr_1fr] relative max-h-[90vh] overflow-y-auto md:overflow-hidden"
+        className="modal-pop relative grid max-h-[90vh] w-full max-w-5xl grid-cols-1 overflow-y-auto rounded-3xl border border-white/10 bg-gradient-to-br from-[#2a0624] to-[#180313] shadow-[0_30px_80px_rgba(226,0,152,0.2)] md:grid-cols-[1.05fr_1fr] md:max-h-none md:overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -51,7 +53,7 @@ export const CertificationModal: React.FC<CertificationModalProps> = ({ cert, on
           ref={closeRef}
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-4 right-4 z-30 p-2 text-white/50 hover:text-[#E20098] bg-[#1F1235]/60 rounded-full border border-white/5 hover:border-[#E20098]/30 transition-all cursor-pointer"
+          className="absolute top-4 right-4 z-30 p-2 text-muted/50 hover:text-pink bg-[#1F1235]/60 rounded-full border border-white/5 hover:border-[#E20098]/30 transition-all cursor-pointer"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -72,16 +74,16 @@ export const CertificationModal: React.FC<CertificationModalProps> = ({ cert, on
           <div className="space-y-4">
             <h3
               id="cert-modal-title"
-              className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-cs_gordon pr-10 pt-6 md:pt-8"
+              className={'text-2xl sm:text-3xl font-bold ${serifItalic} tracking-tight text-blush select-none pr-10 pt-6 md:pt-8'}
             >
               {cert.title}
             </h3>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-0.5 rounded-xl text-xs font-semibold tracking-wide border border-purple-500/30 bg-purple-500/10 text-purple-300">
+              <span className="rounded-full border border-[#E20098]/30 bg-[#E20098]/10 px-3 py-1 text-xs font-outfit font-semibold tracking-wide text-blush">
                 {cert.issuer}
               </span>
-              <span className="px-3 py-0.5 rounded-xl text-xs font-semibold tracking-wide border border-white/10 bg-white/5 text-[#B8C4D9]">
+              <span className="rounded-full border border-[#E20098]/30 bg-[#E20098]/10 px-3 py-1 text-xs font-outfit font-semibold tracking-wide text-blush">
                 {cert.date}
               </span>
             </div>
@@ -89,7 +91,7 @@ export const CertificationModal: React.FC<CertificationModalProps> = ({ cert, on
             {cert.description && (
               <>
                 <div className="h-px bg-white/5 w-full" />
-                <p className="text-gray-300 text-sm leading-relaxed font-normal">
+                <p className="text-muted/90 font-outfit text-sm leading-relaxed font-normal">
                   {cert.description}
                 </p>
               </>
@@ -97,12 +99,14 @@ export const CertificationModal: React.FC<CertificationModalProps> = ({ cert, on
           </div>
 
           {cert.skills && cert.skills.length > 0 && (
-            <div className="pt-4 border-t border-white/5">
+            
+            <div className="pt-4 border-t space-y-2.5 border-white/5">
+  
               <ul className="flex flex-wrap gap-2">
                 {cert.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="px-3 py-1 rounded-xl border border-white/10 bg-white/5 text-xs font-medium tracking-wide text-gray-400"
+                    className="rounded-full border border-white/25 bg-[#E20098]/10 px-3 py-1 text-xs font-montserrat font-medium tracking-wide text-blush"
                   >
                     {skill}
                   </li>

@@ -1,32 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Alata&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Alata&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-@font-face{
-    font-family: 'cs_gordon';
-    src: url('./assets/fonts/cs_gordon.ttf') format('truetype');
+
+@font-face {
+  font-family: 'cs_gordon';
+  src: url('./assets/fonts/cs_gordon.ttf') format('truetype');
 }
 
-@theme{
-    --font-gordon: 'cs_gordon';
-    --font-montserrat: 'Montserrat', sans-serif;
-    --font-alata: 'Alata', sans-serif;
+@theme {
+  --font-gordon: 'cs_gordon';
+  --font-bricolage: 'Bricolage Grotesque', sans-serif;
+  --font-instrument: 'Instrument Serif', serif;
+  --font-italic: 'Instrument Serif', serif;
+  --font-alata: 'Alata', sans-serif;
+  --font-playfair: 'Playfair', serif;
+  --font-outfit: 'Outfit', sans-serif;
+  --color-blush: #F5E1E6;
+  --color-brand: #E20098;
+  --color-accent: #A855F7;
+  --color-muted: #F7EBEA;
+  --color-night: #180313;
+  --color-pink: #E20098;
 }
-/* Starting position wrapper classes */
-.reveal-element {
+
+/* 1. Immediate Entrance Animations (Runs on Mount) */
+@keyframes fadeUpEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleFadeEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-entrance {
   opacity: 0;
-  transform: translateY(-25px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
-              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, opacity;
+  animation: fadeUpEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Active animated configuration class */
-.reveal-element.active {
-  opacity: 1;
-  transform: translateY(0);
+.animate-entrance-scale {
+  opacity: 0;
+  animation: scaleFadeEntrance 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Custom incremental speed delays */
-.delay-75 { transition-delay: 75ms; }
-.delay-150 { transition-delay: 150ms; }
-.delay-300 { transition-delay: 300ms; }
-.delay-450 { transition-delay: 450ms; }
+/* 2. Bidirectional Scroll Reveal Animations (Triggered by useScrollReveal) */
+@layer utilities {
+  .reveal-element {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+  }
+
+  .reveal-element.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+  }
+
+  .reveal-scale.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Custom incremental speed delays */
+  .delay-75 { transition-delay: 75ms; }
+  .delay-150 { transition-delay: 150ms; }
+  .delay-250 { transition-delay: 250ms; }
+  .delay-300 { transition-delay: 300ms; }
+  .delay-350 { transition-delay: 350ms; }
+  .delay-450 { transition-delay: 450ms; }
+}
+
+/* Loading screen */
+@keyframes drawStroke {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes popStar {
+  0% {
+    transform: scale(0) rotate(-30deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.15) rotate(5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-entrance,
+  .animate-entrance-scale,
+  .reveal-element,
+  .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

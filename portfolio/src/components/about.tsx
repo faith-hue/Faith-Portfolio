@@ -1,5 +1,7 @@
 import React from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal'; // Import custom trigger hook
+import { IdCard } from './IdCard'; // Import the ID card component
+import { SkillsTabs } from './SkillsTabs'; // Import the SkillsTabs component
 
 export const About: React.FC = () => {
   useScrollReveal(); // Initialize the intersection listener coordinates
@@ -42,53 +44,62 @@ export const About: React.FC = () => {
     },
     {
       role: 'WordPress Website Developer',
-      institution: 'Institute of Arts and Design (IAD)',
+      institution: 'University of Makati - Institute of Arts and Design (IAD)',
       duration: 'Aug 2025 - May 2026',
       details: 'Designed and developed a responsive WordPress website, enhancing usability, accessibility, and visual consistency across user-facing pages. Conducted website testing, maintenance, and iterative improvements based on stakeholder feedback, while preparing handover documentation to support knowledge transfer and ongoing website management.'
     }
   ];
 
+      const serifItalic = 'italic font-normal [font-family:"Instrument_Serif",Georgia,serif]';
+
   return (
-    <div className="w-full min-h-screen bg-[#1A102F] text-white px-6 sm:px-12 lg:px-20 py-24 flex items-center">
+    <div className="w-full min-h-screen bg-[#180313] text-blush px-6 pb-16 sm:px-12 lg:px-20 flex items-center">
       <div className="max-w-6xl mx-auto w-full space-y-16">
         
         {/* Section Heading (Slides down immediately) */}
-        <div className="space-y-4 reveal-element">
-          <h2 className="text-5xl sm:text-6xl font-cs_gordon font-black uppercase tracking-tight text-[#E20098]">
-            What I Do
-          </h2>
-          <p className="text-gray-300 text-base  leading-relaxed max-w-5xl tracking-wide font-montserrat font-normal">
-          Aspiring Software Quality Assurance professional with hands-on experience in manual software testing, test case design and execution, defect identification, bug verification, and test documentation. 
-          Knowledgeable in SDLC and STLC methodologies, with practical experience conducting functional, regression, integration, performance, and cross-browser testing. Proficient in documenting test results, tracking defects, and collaborating with developers throughout the software development lifecycle. 
-          Detail-oriented and analytical, with a strong commitment to delivering reliable, functional, and user-centered software applications.
-
+      {/* Section Heading + ID card */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center reveal-element">
+        <div className="space-y-4 order-2 lg:order-1">
+          <p className={` text-blush text-lg lg:text-xl lg:pt-15 font-bricolage tracking-widest`}>
+            About <span className="font-bricolage font-bold text-pink">Me</span>
           </p>
+          <h2 className={`text-blush text-xl lg:text-4xl ${serifItalic} max-w-xl tracking-tight`}>
+             I'm a <span className="text-pink ">Software QA Professional</span> who shifts the question from "Does it work?" to "What if it doesn't?"
+          </h2>
+          <h3 className="text-muted/90 text-sm lg:text-lg leading-relaxed max-w-xl tracking-wide font-outfit font-100">
+            Because quality assurance isn't just about finding bugs. It's about uncovering potential issues early, anticipating what could go wrong,
+            and preventing defects before they ever reach the people who matter most: <span className="text-pink font-bold">the users.</span>
+          </h3>
         </div>
+        <div className="order-1 lg:order-2">
+            <IdCard photoSrc="images/Faith2.JPG" />
+        </div>
+      </div>
 
         {/* Timelines Layout Grid (Slides down with a 150ms delay) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 border-t border-white/5 pt-12 reveal-element delay-150">
           
           {/* Work Experience Column */}
           <div className="space-y-8">
-            <h3 className="text-xl font-montserrat font-bold tracking-tight text-[#F5E1E6] uppercase">
+            <h3 className="text-xl lg:text-2xl font-bricolage font-bold tracking-tight text-pink">
               Experience
             </h3>
             <div className="relative border-l border-white/10 pl-6 space-y-8 ml-2">
               {experience.map((exp, idx) => (
                 <div key={idx} className="relative group">
-                  <div className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white/20 border border-[#1A102F] group-hover:bg-[#A855F7] group-hover:scale-125 transition-all duration-200 shadow-[0_0_8px_rgba(168,85,247,0)] group-hover:shadow-[0_0_8px_rgba(168,85,247,0.6)]" />
+                  <div className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white/20 border border-[#1A102F] group-hover:bg-pink group-hover:scale-125 transition-all duration-200 shadow-[0_0_8px_rgba(168,85,247,0)] group-hover:shadow-[0_0_8px_rgba(168,85,247,0.6)]" />
                   
-                  <div className="space-y-1.5 font-montserrat">
-                    <span className="text-xs font-semibold tracking-wider uppercase text-[#B8C4D9]">
+                  <div className="space-y-1.5 font-outfit">
+                    <span className="text-xs font-semibold tracking-wider uppercase text-muted">
                       {exp.duration}
                     </span>
-                    <h4 className="text-lg font-bold tracking-wide text-[#F5E1E6] group-hover:text-[#A855F7] transition-colors duration-200">
+                    <h4 className="text-lg lg:text-xl font-outfit font-bold tracking-wider text-muted group-hover:text-pink transition-colors duration-200">
                       {exp.role}
                     </h4>
-                    <p className="text-base font-montserrat font-medium text-[#B8C4D9]">
+                    <p className="text-base lg:text-lg font-outfit font-medium text-muted tracking-wide">
                       {exp.institution}
                     </p>
-                    <p className="text-sm sm:text-sm text-gray-300 font-normal leading-relaxed pt-1">
+                    <p className="text-sm lg:text-md text-muted/90 tracking-wide font-normal leading-relaxed pt-1">
                       {exp.details}
                     </p>
                   </div>
@@ -98,69 +109,30 @@ export const About: React.FC = () => {
           </div>
 
           {/* Education Column */}
-          <div className="space-y-8 font-montserrat">
-            <h3 className="text-xl font-montserrat font-bold tracking-tight text-[#F5E1E6] uppercase">
+          <div className="space-y-8 ">
+            <h3 className="text-xl lg:text-2xl font-outfit font-bold tracking-tight text-pink">
               Education
             </h3>
             <div className="relative border-l border-white/10 pl-6 space-y-8 ml-2">
               {education.map((edu, idx) => (
                 <div key={idx} className="relative group">
-                  <div className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white/20 border border-[#1A102F] group-hover:bg-[#A855F7] group-hover:scale-125 transition-all duration-200 shadow-[0_0_8px_rgba(168,85,247,0)] group-hover:shadow-[0_0_8px_rgba(168,85,247,0.6)]" />
+                  <div className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white/20 border border-[#1A102F] group-hover:bg-pink group-hover:scale-125 transition-all duration-200 shadow-[0_0_8px_rgba(168,85,247,0)] group-hover:shadow-[0_0_8px_rgba(168,85,247,0.6)]" />
                   
                   <div className="space-y-1.5">
-                    <span className="text-xs font-montserrat font-semibold tracking-wider uppercase text-[#B8C4D9]">
+                    <span className="text-xs font-outfit font-semibold tracking-wide uppercase text-muted">
                       {edu.duration}
                     </span>
-                    <h4 className="text-lg font-bold tracking-wide text-[#F5E1E6] group-hover:text-[#A855F7] transition-colors duration-200">
+                    <h4 className="text-lg lg:text-xl font-bold tracking-wider text-blush group-hover:text-pink transition-colors duration-200">
                       {edu.role}
                     </h4>
-                    <p className="text-sm font-montserrat font-medium text-[#B8C4D9]">
+                    <p className="text-base lg:text-lg font-outfit font-medium text-muted">
                       {edu.institution}
                     </p>
-                    <p className="text-xs sm:text-sm text-gray-300 font-medium leading-relaxed pt-1">
+                    <p className="text-sm lg:text-md text-muted/90 tracking-wide font-normal leading-relaxed pt-1">
                       {edu.details}
                     </p>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-
-        </div>
-
-        {/* Skills Lists Layout Grid (Slides down with a 300ms delay) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 border-t border-white/5 pt-12 reveal-element delay-300">
-          
-          {/* Left Sub-column: Design and Development Tools */}
-          <div className="lg:col-span-7 space-y-6">
-            <h3 className="text-xl font-montserrat font-bold tracking-tight text-[#F5E1E6] uppercase">
-              Design and Development Tools
-            </h3>
-            <div className="flex flex-wrap gap-3">
-              {tools.map((tool) => (
-                <span
-                  key={tool}
-                  className="px-5 py-2 rounded-xl border border-white/10 bg-white/5 text-xs sm:text-sm font-medium tracking-wide text-gray-400 select-none cursor-default transition-all duration-200 ease-out hover:bg-transparent hover:border-[#A855F7] hover:text-[#A855F7] hover:shadow-[0_0_12px_rgba(168,85,247,0.35)] hover:-translate-y-0.5"
-                >
-                  {tool}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Sub-column: QA Skills */}
-          <div className="lg:col-span-5 space-y-6">
-            <h3 className="text-xl font-montserrat font-bold tracking-tight text-[#F5E1E6] uppercase">
-              Quality Assurance Skills
-            </h3>
-            <div className="flex flex-wrap gap-3">
-              {qaSkills.map((skill) => (
-                <span
-                  key={skill}
-                  className="px-5 py-2 rounded-xl border border-white/10 bg-white/5 text-xs sm:text-sm font-medium tracking-wide text-gray-400 select-none cursor-default transition-all duration-200 ease-out hover:bg-transparent hover:border-[#A855F7] hover:text-[#A855F7] hover:shadow-[0_0_12px_rgba(168,85,247,0.35)] hover:-translate-y-0.5"
-                >
-                  {skill}
-                </span>
               ))}
             </div>
           </div>
