@@ -64,22 +64,6 @@ const theme = {
 
 /* ========================================================= */
 
-const iconPaths: Record<IconName, React.ReactNode> = {
-  code: <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />,
-  work: (
-    <>
-      <rect x="3" y="7" width="18" height="13" rx="2" />
-      <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
-    </>
-  ),
-  design: <path d="m4 20 4-1L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4ZM14 7l3 3" />,
-  mail: (
-    <>
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m3 7 9 6 9-6" />
-    </>
-  ),
-};
 
 const Icon: React.FC<{ children: React.ReactNode; className?: string }> = ({
   children,

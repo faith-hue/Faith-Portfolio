@@ -17,7 +17,6 @@ interface CertificationModalProps {
 
 export const CertificationModal: React.FC<CertificationModalProps> = ({ cert, onClose }) => {
   const closeRef = useRef<HTMLButtonElement>(null);
-  const serifItalic = 'italic font-normal [font-family:"Instrument_Serif",Georgia,serif]';
 
 
   // Close on Escape, lock page scroll while open, focus the close button

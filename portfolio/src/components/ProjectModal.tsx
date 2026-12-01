@@ -18,12 +18,6 @@ export const serifItalic = 'italic font-normal [font-family:"Instrument_Serif",G
 
 /* ---------- shared status badge (used by cards and modal) ---------- */
 
-const statusStyles: Record<NonNullable<ProjectItem['status']>, { pill: string; dot: string }> = {
-  Deployed: { pill: 'border-emerald-400/30 text-emerald-300', dot: 'bg-emerald-400' },
-  'Under Maintenance': { pill: 'border-sky-400/30 text-sky-300', dot: 'bg-sky-400' },
-  'In Progress': { pill: 'border-amber-400/30 text-amber-300', dot: 'bg-amber-400' },
-  Completed: { pill: 'border-[#E20098]/40 text-[#F5C6EA]', dot: 'bg-[#E20098]' },
-};
 
 // export const StatusBadge: React.FC<{ status: NonNullable<ProjectItem['status']> }> = ({ status }) => {
 //   const s = statusStyles[status];

@@ -1,30 +1,10 @@
 import React from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal'; // Import custom trigger hook
 import { IdCard } from './IdCard'; // Import the ID card component
-import { SkillsTabs } from './SkillsTabs'; // Import the SkillsTabs component
 
 export const About: React.FC = () => {
   useScrollReveal(); // Initialize the intersection listener coordinates
 
-  const tools = [
-    'HTML', 'CSS', 'Tailwind CSS', 'React', 'TypeScript', 
-    'Next.js', 'WordPress', 'Elementor', 'Canva', 'Figma', 'Adobe XD'
-  ];
-
-  const qaSkills = [
-    'Manual Software Testing',
-    'Functional Testing',
-    'Regression Testing',
-    'Integration Testing',
-    'User Acceptance Testing (UAT)',
-    'Non-Functional Testing',
-    'Performance Testing',
-    'Cross-Browser Testing',
-    'Responsive Testing',
-    'Bug Verification',
-    'Defect Tracking',
-    'Test Execution'
-  ];
 
   const education = [
     {

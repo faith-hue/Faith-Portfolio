@@ -3,9 +3,6 @@ import { GlowIcon, THEMES } from './GlowIcon';
 
 /* ---------- small glowing icons for each tab (120 x 120 grid) ---------- */
 
-const sparkleBody = (
-  <path d="M60 10 C64 40 80 56 110 60 C80 64 64 80 60 110 C56 80 40 64 10 60 C40 56 56 40 60 10 Z" />
-);
 
 const monitorBody = (
   <path d="M26 20 H94 A12 12 0 0 1 106 32 V66 A12 12 0 0 1 94 78 H68 V92 H80 A6 6 0 0 1 86 98 A6 6 0 0 1 80 104 H40 A6 6 0 0 1 34 98 A6 6 0 0 1 40 92 H52 V78 H26 A12 12 0 0 1 14 66 V32 A12 12 0 0 1 26 20 Z" />
